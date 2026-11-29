@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Session | Vaishali's Hasthkala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-wordmark">VAISHALI'S HASTHKALA<span>CONTEMPORARY FINE ART ATELIER</span></a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Vision</a>
+        <a href="masterworks.html">Masterworks</a>
+        <a href="students.html">Student Wing</a>
+        <a href="contact.html" class="nav-cta active">Book a Session</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="kicker">ADMISSIONS &amp; STUDIO VISIT</span>
+      <h1>Book a Session</h1>
+      <p>Connect directly with Vaishali to reserve a seat, discuss age-based tracks, or commission a custom artwork.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <span class="kicker">STUDIO DETAILS</span>
+        <h2 style="font-size:2.4rem;">Timings, Fees &amp; Location</h2>
+
+        <div class="contact-rows">
+          <div class="c-row"><span>Monthly Fee</span><strong>Starting from ₹2,000/- per month (varies by age)</strong></div>
+          <div class="c-row"><span>Batch Timings</span><strong>Monday – Thursday • 5:00 PM – 6:00 PM</strong></div>
+          <div class="c-row"><span>Contact Owner</span><a href="tel:+917738748727">+91 7738748727</a></div>
+          <div class="c-row"><span>WhatsApp Direct</span><a href="https://wa.me/917738748727" target="_blank" rel="noopener">Message on WhatsApp →</a></div>
+          <div class="c-row"><span>Studio Address</span><strong>DSR Fortune Prime, Madhapur, Hyderabad</strong></div>
+        </div>
+
+        <iframe
+          class="map-embed"
+          title="DSR Fortune Prime, Madhapur Map"
+          src="https://maps.google.com/maps?q=DSR%20Fortune%20Prime,%20Madhapur,%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div class="panel-card">
+        <h3>Reserve a Seat</h3>
+        <form id="admissionForm" class="form-stack">
+          <label for="stParent">Parent / Student Name</label>
+          <input type="text" id="stParent" placeholder="Enter Full Name" required />
+
+          <label for="stPhone">Phone / WhatsApp Number</label>
+          <input type="tel" id="stPhone" placeholder="+91 XXXXX XXXXX" required />
+
+          <label for="stAge">Student Age</label>
+          <input type="number" id="stAge" min="4" max="75" placeholder="e.g., 9" required />
+
+          <label for="stMedium">Medium of Interest</label>
+          <select id="stMedium">
+            <option value="Basics of Drawing & Freehand">Basics of Drawing &amp; Freehand</option>
+            <option value="Dot / Bud & Finger Painting">Dot / Bud &amp; Finger Painting</option>
+            <option value="Oil Pastel & Color Pastel Shading">Oil Pastel &amp; Color Pastel Shading</option>
+            <option value="Brush Pen Colouring">Brush Pen Colouring</option>
+            <option value="Graphite Pencils & Line Shading">Graphite Pencils &amp; Line Shading</option>
+            <option value="Custom Artwork / Craft Commission">Custom Artwork / Craft Commission</option>
+          </select>
+
+          <label for="stMsg">Note (Optional)</label>
+          <textarea id="stMsg" rows="3" placeholder="Tell us about the student's creative interests..."></textarea>
+
+          <button type="submit" class="btn btn-primary full-width">Submit Session Request</button>
+          <div class="confirm-msg" id="admissionConfirm" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <div class="brand-wordmark">VAISHALI'S HASTHKALA<span>CONTEMPORARY FINE ART ATELIER</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Vision</a>
+        <a href="masterworks.html">Masterworks</a>
+        <a href="students.html">Student Wing</a>
+        <a href="contact.html">Book a Session</a>
+      </div>
+      <p class="footer-copy">© 2026 Vaishali's Hasthkala</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    document.getElementById("admissionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("stParent").value.trim();
+      const age = document.getElementById("stAge").value;
+      const box = document.getElementById("admissionConfirm");
+      box.hidden = false;
+      box.textContent = `Thank you, ${name}. Your session inquiry for age ${age} has been recorded. For immediate fee and batch confirmation, call or WhatsApp +91 7738748727.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
